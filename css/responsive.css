@@ -1,0 +1,71 @@
+@media (max-width: 1050px) {
+  .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .account-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .account-row.credit-account-row { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 6px; }
+  .credit-account-row .account-name > span:not(.account-icon) { min-width: 0; flex: 1; }
+  .credit-account-row .account-name > .account-icon { width: 36px; height: 36px; flex: 0 0 36px; }
+  .credit-account-row .account-name small { overflow-wrap: anywhere; white-space: normal; }
+  .credit-account-row .account-amount { margin-left: 46px; text-align: left; white-space: normal; }
+}
+
+@media (max-width: 760px) {
+  .topbar { height: 64px; padding: 0 16px; }
+  .topbar-right { gap: 0; }
+  .privacy-label { display: none; }
+  .top-add { min-height: 38px; padding: 0 11px; font-size: .75rem; }
+  .sidebar { display: none; }
+  .app-body { min-height: calc(100vh - 64px); }
+  .main-content { width: 100%; margin: 0; padding: 25px 16px 106px; }
+  .mobile-nav {
+    position: fixed;
+    z-index: 6;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 8px 5px max(8px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .mobile-nav-link { display: grid; min-height: 48px; align-content: center; justify-items: center; gap: 2px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-size: .62rem; cursor: pointer; }
+  .mobile-nav-link span { font-size: 1.15rem; line-height: 1.1; }
+  .mobile-nav-link.active { color: var(--primary-dark); font-weight: 750; }
+  .summary-grid { gap: 10px; }
+  .summary-card { min-height: 126px; padding: 15px; }
+  .summary-value { margin-top: 13px; font-size: clamp(1.18rem, 6vw, 1.55rem); }
+  .content-grid { grid-template-columns: 1fr; gap: 13px; }
+  .panel-header { padding: 13px 15px; }
+  .panel-body { padding: 14px 15px; }
+  .section-heading { margin-top: 22px; }
+  .account-grid { grid-template-columns: 1fr; }
+  .settings-section { padding: 16px; }
+  .dialog-backdrop { align-items: end; padding: 0; }
+  .dialog-card, .dialog-card.wide-dialog { width: 100%; max-height: 92vh; border-radius: 18px 18px 0 0; }
+  .dialog-header { padding: 18px 18px 13px; }
+  .dialog-body { padding: 16px 18px max(19px, env(safe-area-inset-bottom)); }
+  .toast { right: 12px; bottom: 79px; }
+}
+
+@media (max-width: 420px) {
+  .brand { gap: 8px; }
+  .brand-mark { width: 32px; height: 32px; }
+  .top-add { font-size: 0; }
+  .top-add::first-letter { font-size: 1.2rem; }
+  .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .summary-card { min-height: 119px; padding: 13px; }
+  .summary-label { font-size: .68rem; }
+  .summary-icon { width: 25px; height: 25px; }
+  .movement-row { grid-template-columns: 35px minmax(0, 1fr) auto; gap: 8px; }
+  .movement-icon { width: 33px; height: 33px; }
+  .movement-amount { font-size: .74rem; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-grid .full-width { grid-column: auto; }
+  .account-setting-row { align-items: flex-start; }
+  .account-setting-actions { flex-wrap: wrap; justify-content: flex-end; }
+  .setting-line { align-items: flex-start; flex-direction: column; gap: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}

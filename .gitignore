@@ -1,0 +1,10 @@
+# Personal financial source and import/export files
+Finanzas.ods
+cuentas.csv
+movimientos.csv
+
+# Local backups and browser exports
+finanzas-respaldo-*.json
+finanzas-movimientos-*.csv
+finanzas-cuentas-*.csv
+*.local

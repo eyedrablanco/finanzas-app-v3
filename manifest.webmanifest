@@ -1,0 +1,10 @@
+{
+  "name": "Finanzas personales",
+  "short_name": "Finanzas",
+  "description": "Control privado de finanzas personales almacenado en este dispositivo.",
+  "lang": "es",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fc",
+  "theme_color": "#f4f7fc"
+}
