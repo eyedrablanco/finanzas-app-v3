@@ -61,6 +61,10 @@
 .account-name small { margin-top: 2px; color: var(--muted); font-size: .69rem; }
 .account-amount { flex: 0 0 auto; font-size: .82rem; font-weight: 700; text-align: right; }
 .account-amount small { display: block; margin-top: 2px; color: var(--muted); font-size: .68rem; font-weight: 500; }
+.balance-history-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; }
+.balance-history-row .account-name { grid-column: 1; grid-row: 1; }
+.balance-history-row .account-amount { grid-column: 2; grid-row: 1; }
+.balance-history-detail { grid-column: 1 / -1; grid-row: 2; min-width: 0; margin-left: 46px; color: var(--muted); font-size: .68rem; overflow-wrap: anywhere; text-align: left; }
 .movement-list { display: grid; }
 .movement-row { display: grid; grid-template-columns: 39px minmax(0, 1fr) auto; align-items: center; gap: 11px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .movement-row:last-child { border-bottom: 0; }

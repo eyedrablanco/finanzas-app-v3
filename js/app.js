@@ -315,7 +315,7 @@ function renderReports() {
   <article class="panel">
     <div class="panel-header"><div><h2>Resumen mensual</h2></div><label class="sr-only" for="report-month">Mes de informe</label><input id="report-month" class="settings-select" type="month" value="${escapeHTML(app.reportMonth)}"></div>
     <div class="panel-body">
-      <section class="summary-grid" aria-label="Resumen de ${escapeHTML(formatMonth(app.reportMonth))}">
+      <section class="summary-grid report-summary-grid" aria-label="Resumen de ${escapeHTML(formatMonth(app.reportMonth))}">
         <article class="summary-card"><div class="summary-label">Ingresos</div><div class="summary-value positive">${escapeHTML(formatMoney(summary.incomeCents))}</div><div class="summary-change">Transferencias excluidas</div></article>
         <article class="summary-card"><div class="summary-label">Gastos</div><div class="summary-value ${summary.expenseCents ? "negative" : ""}">${escapeHTML(formatMoney(summary.expenseCents))}</div><div class="summary-change">Transferencias excluidas</div></article>
         <article class="summary-card"><div class="summary-label">Balance neto</div><div class="summary-value ${summary.netCents < 0 ? "negative" : "positive"}">${escapeHTML(formatMoney(summary.netCents))}</div><div class="summary-change">Ingresos menos gastos</div></article>
@@ -335,9 +335,10 @@ function renderReports() {
     <div class="report-bar-list">${monthHistory.map((month) => `<div class="report-bar-row"><span>${escapeHTML(formatMonth(month.key))}</span><span class="bar-track" aria-label="${Math.round(month.expenseCents / maxExpense * 100)}% del máximo"><span class="bar-fill" style="display:block;width:${Math.max(month.expenseCents ? 2 : 0, Math.round(month.expenseCents / maxExpense * 100))}%"></span></span><strong>${escapeHTML(formatMoney(month.expenseCents))}</strong></div>`).join("")}</div>
   </div></article>
   <article class="panel" style="margin-top:16px"><div class="panel-header"><h2>Evolución de saldos</h2><span class="tag">Al cierre de cada mes</span></div><div class="panel-body">
-    <div class="account-list">${balanceHistory.map((month) => `<div class="account-row">
+    <div class="account-list">${balanceHistory.map((month) => `<div class="account-row balance-history-row">
       <div class="account-name"><span class="account-icon" aria-hidden="true">▥</span><span><strong>${escapeHTML(formatMonth(month.key))}</strong><small>Dinero en efectivo y banco</small></span></div>
-      <span class="account-amount ${month.realBalanceCents < 0 ? "negative" : ""}">${escapeHTML(formatMoney(month.realBalanceCents))}<small>Balance real · Efectivo y banco ${escapeHTML(formatMoney(month.availableMoneyCents))} · Deuda ${escapeHTML(formatMoney(month.cardDebtCents))}${month.creditInFavorCents ? ` · A favor ${escapeHTML(formatMoney(month.creditInFavorCents))}` : ""}</small></span>
+      <span class="account-amount ${month.realBalanceCents < 0 ? "negative" : ""}">${escapeHTML(formatMoney(month.realBalanceCents))}</span>
+      <small class="balance-history-detail">Balance real · Efectivo y banco ${escapeHTML(formatMoney(month.availableMoneyCents))} · Deuda ${escapeHTML(formatMoney(month.cardDebtCents))}${month.creditInFavorCents ? ` · A favor ${escapeHTML(formatMoney(month.creditInFavorCents))}` : ""}</small>
     </div>`).join("")}</div>
   </div></article>`;
 }
