@@ -307,6 +307,11 @@ function renderReports() {
     const position = calculateFinancialPosition(app.state.accounts, movements);
     return { ...month, ...position };
   });
+  const savingsTotals = monthHistory.reduce((total, month) => ({
+    incomeCents: total.incomeCents + month.incomeCents,
+    expenseCents: total.expenseCents + month.expenseCents,
+    netCents: total.netCents + month.netCents,
+  }), { incomeCents: 0, expenseCents: 0, netCents: 0 });
   const maxExpense = Math.max(1, ...monthHistory.map((month) => month.expenseCents));
   return `<section class="page-intro">
     <div class="eyebrow">Tus finanzas, con contexto</div><h1>Informes</h1>
@@ -321,6 +326,27 @@ function renderReports() {
         <article class="summary-card"><div class="summary-label">Balance neto</div><div class="summary-value ${summary.netCents < 0 ? "negative" : "positive"}">${escapeHTML(formatMoney(summary.netCents))}</div><div class="summary-change">Ingresos menos gastos</div></article>
         <article class="summary-card"><div class="summary-label">Operaciones</div><div class="summary-value">${app.state.movements.filter((movement) => movement.date >= from && movement.date <= to).length}</div><div class="summary-change">Incluye transferencias</div></article>
       </section>
+    </div>
+  </article>
+  <article class="panel" style="margin-top:16px">
+    <div class="panel-header"><h2>Ahorro mensual</h2><span class="tag">Últimos 6 meses · total del período</span></div>
+    <div class="panel-body report-table-wrap">
+      <table class="report-table report-savings-table">
+        <caption class="sr-only">Ingresos, gastos y ahorro neto de cada uno de los últimos seis meses</caption>
+        <thead><tr><th scope="col">Mes</th><th scope="col" class="amount-cell">Ingresos</th><th scope="col" class="amount-cell">Gastos</th><th scope="col" class="amount-cell">Ahorro</th></tr></thead>
+        <tbody>${monthHistory.map((month) => `<tr>
+          <th scope="row">${escapeHTML(formatMonth(month.key))}</th>
+          <td class="amount-cell positive">${escapeHTML(formatMoney(month.incomeCents))}</td>
+          <td class="amount-cell ${month.expenseCents ? "negative" : ""}">${escapeHTML(formatMoney(month.expenseCents))}</td>
+          <td class="amount-cell ${month.netCents < 0 ? "negative" : "positive"}">${escapeHTML(formatMoney(month.netCents))}</td>
+        </tr>`).join("")}</tbody>
+        <tfoot><tr>
+          <th scope="row">Total del período</th>
+          <td class="amount-cell positive">${escapeHTML(formatMoney(savingsTotals.incomeCents))}</td>
+          <td class="amount-cell ${savingsTotals.expenseCents ? "negative" : ""}">${escapeHTML(formatMoney(savingsTotals.expenseCents))}</td>
+          <td class="amount-cell ${savingsTotals.netCents < 0 ? "negative" : "positive"}">${escapeHTML(formatMoney(savingsTotals.netCents))}</td>
+        </tr></tfoot>
+      </table>
     </div>
   </article>
   <section class="content-grid" style="margin-top:16px">

@@ -129,6 +129,10 @@
 .report-table th, .report-table td { padding: 12px 9px; border-bottom: 1px solid var(--line); font-size: .78rem; text-align: left; }
 .report-table th { color: var(--muted); font-size: .69rem; font-weight: 650; }
 .report-table td:last-child, .report-table th:last-child { text-align: right; }
+.report-table-wrap { overflow-x: auto; }
+.report-savings-table { min-width: 540px; }
+.report-savings-table .amount-cell { text-align: right; white-space: nowrap; }
+.report-savings-table tfoot th, .report-savings-table tfoot td { border-top: 2px solid var(--line); border-bottom: 0; font-size: .8rem; font-weight: 750; }
 
 .settings-stack { display: grid; gap: 15px; }
 .settings-section { padding: 20px; }
